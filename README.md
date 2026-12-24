@@ -14,7 +14,9 @@
   <img src="./icons/agents/cursor.svg" alt="Cursor" width="32" height="32" />&nbsp;&nbsp;&nbsp;
   <img src="./icons/agents/claude-code.svg" alt="Claude Code" width="32" height="32" />&nbsp;&nbsp;&nbsp;
   <img src="./icons/agents/codex.svg" alt="Codex CLI" width="32" height="32" />&nbsp;&nbsp;&nbsp;
-  <img src="./icons/agents/gemini.svg" alt="Gemini CLI" width="32" height="32" />
+  <img src="./icons/agents/gemini.svg" alt="Gemini CLI" width="32" height="32" />&nbsp;&nbsp;&nbsp;
+  <img src="./icons/agents/windsurf.svg" alt="Windsurf" width="32" height="32" />&nbsp;&nbsp;&nbsp;
+  <img src="./icons/agents/copilot.svg" alt="GitHub Copilot" width="32" height="32" />
 </p>
 
 > **Holiday Note:** Built and shared as a Christmas gift for everyone building with AI coding agents. Unwrap the skills you need, drop them into your favorite agent, and ship production-grade web apps faster — free forever under the MIT License.
