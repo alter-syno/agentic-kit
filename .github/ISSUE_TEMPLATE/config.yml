@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Manual Installation Guide
+    url: https://github.com/alter-syno/agentic-kit/blob/main/Docs/ManualInstall.md
+    about: Check manual installation & symlink instructions before opening a setup issue.

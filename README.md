@@ -1,0 +1,191 @@
+<p align="center">
+  <img src="./icons/logo.svg" alt="agentic-kit logo" width="64" height="64" />
+</p>
+
+<h1 align="center">agentic-kit</h1>
+
+<p align="center">
+  <strong>🎄 A Christmas Gift for Agentic Developers</strong><br />
+  Production-grade web development skills for AI coding agents — free, portable, and open source.
+</p>
+
+> **Holiday Note:** Built and shared as a Christmas gift for everyone building with AI coding agents. Unwrap the skills you need, drop them into your favorite agent, and ship production-grade web apps faster — free forever under the MIT License.
+
+<p align="center">
+  <a href="#one-command-install">Install</a> •
+  <a href="#skills-catalog">Skills</a> •
+  <a href="#supported-agents">Supported Agents</a> •
+  <a href="#manual-installation">Manual Setup</a> •
+  <a href="./CONTRIBUTING.md">Contributing</a> •
+  <a href="./LICENSE">MIT License</a>
+</p>
+
+---
+
+## Why agentic-kit?
+
+AI coding agents are fast, but without strict architectural guardrails they often produce scaffold-level code, skip server-side validation, or guess outdated APIs. **agentic-kit** is a curated collection of modular `SKILL.md` playbooks and reference guides that turn any AI coding agent into a disciplined full-stack engineer.
+
+- **Agent-agnostic** — Works with Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, Windsurf, GitHub Copilot, OpenCode, or any agent that reads `SKILL.md` files.
+- **Cross-platform** — One-command installer, updater, and uninstaller for **Windows**, **macOS**, and **Linux** (no Node.js or Python required).
+- **Zero lock-in** — Copy any skill folder manually into your project or home directory if you prefer.
+- **Open source** — Free forever under the [MIT License](./LICENSE).
+
+---
+
+## Skills Catalog
+
+### Full-Stack Web Builders
+
+All five full-stack skills share a Next.js (App Router) + Bun + TypeScript strict + Tailwind CSS + shadcn/ui + Supabase Auth + MongoDB frontend and service architecture, paired with your choice of backend runtime:
+
+| Icon | Skill | Backend Stack | Trigger | Guide |
+| :--- | :--- | :--- | :--- | :--- |
+| <img src="./icons/astro-web.svg" width="28" height="28" alt="astro-web" /> | **astro-web** | Rust (Axum) | `/astro-web` | [SKILL.md](./skills/astro-web/SKILL.md) |
+| <img src="./icons/faber-web.svg" width="28" height="28" alt="faber-web" /> | **faber-web** | Python (Django) | `/faber-web` | [SKILL.md](./skills/faber-web/SKILL.md) |
+| <img src="./icons/machiato-web.svg" width="28" height="28" alt="machiato-web" /> | **machiato-web** | Java (Spring Boot) | `/machiato-web` | [SKILL.md](./skills/machiato-web/SKILL.md) |
+| <img src="./icons/nexus-web.svg" width="28" height="28" alt="nexus-web" /> | **nexus-web** | TypeScript (Express) | `/nexus-web` | [SKILL.md](./skills/nexus-web/SKILL.md) |
+| <img src="./icons/solace-web.svg" width="28" height="28" alt="solace-web" /> | **solace-web** | C# (ASP.NET Core) | `/solace-web` | [SKILL.md](./skills/solace-web/SKILL.md) |
+
+### Engineering, DevOps & Growth
+
+| Icon | Skill | Purpose | Trigger | Guide |
+| :--- | :--- | :--- | :--- | :--- |
+| <img src="./icons/cicd-master.svg" width="28" height="28" alt="cicd-master" /> | **cicd-master** | GitHub Actions pipelines, checks, Docker, deploy & rollback | `/cicd-master` | [SKILL.md](./skills/cicd-master/SKILL.md) |
+| <img src="./icons/git-astra.svg" width="28" height="28" alt="git-astra" /> | **git-astra** | Git branching, secret scanning, README, LICENSE & repo setup | `/git-astra` | [SKILL.md](./skills/git-astra/SKILL.md) |
+| <img src="./icons/masterize-command.svg" width="28" height="28" alt="masterize-command" /> | **masterize-command** | Enforces official, up-to-date CLI commands over hand-written boilerplate | `/masterize-command` | [SKILL.md](./skills/masterize-command/SKILL.md) |
+| <img src="./icons/seo-master.svg" width="28" height="28" alt="seo-master" /> | **seo-master** | Technical & on-page SEO, JSON-LD, Open Graph, sitemap & robots.txt | `/seo-master` | [SKILL.md](./skills/seo-master/SKILL.md) |
+
+---
+
+## One-Command Install
+
+> **Note:** Replace `alter-syno` with the GitHub owner/org hosting your fork or release.
+
+### macOS & Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alter-syno/agentic-kit/main/install.sh | bash
+```
+
+### Windows (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/alter-syno/agentic-kit/main/install.ps1 | iex
+```
+
+### Non-Interactive Flags (Install / Update / Uninstall)
+
+**macOS & Linux:**
+
+```bash
+# Install all skills for Claude Code globally
+curl -fsSL https://raw.githubusercontent.com/alter-syno/agentic-kit/main/install.sh | bash -s -- --agent claude --yes
+
+# Update previously installed skills for Antigravity
+./install.sh --update --agent antigravity
+
+# Uninstall only agentic-kit skills from Cursor (keeps your other skills)
+./install.sh --uninstall --agent cursor
+
+# Install specific skills into the current project
+./install.sh --agent cursor --scope project --skills astro-web,git-astra,seo-master
+```
+
+**Windows (PowerShell):**
+
+```powershell
+# Install all skills for Antigravity globally
+.\install.ps1 -Action install -Agent antigravity -Scope global -Yes
+
+# Update previously installed skills for Claude Code
+.\install.ps1 -Action update -Agent claude
+
+# Uninstall only agentic-kit skills from Cursor (keeps your other skills)
+.\install.ps1 -Action uninstall -Agent cursor
+
+# Install specific skills into the current project
+.\install.ps1 -Agent cursor -Scope project -Skills "astro-web,git-astra,seo-master"
+```
+
+Use `--dry-run` (bash) or `-DryRun` (PowerShell) at any time to preview changes before writing or deleting files.
+
+---
+
+## Supported Agents
+
+| Agent / IDE / CLI | Flag | Global Path | Project Path |
+| :--- | :--- | :--- | :--- |
+| **Antigravity** | `antigravity` | `~/.gemini/config/skills` | `.gemini/skills` |
+| **Claude Code** | `claude` | `~/.claude/skills` | `.claude/skills` |
+| **Cursor** | `cursor` | `~/.cursor/skills` | `.cursor/skills` |
+| **OpenAI Codex CLI** | `codex` | `~/.codex/skills` | `.codex/skills` |
+| **Gemini CLI** | `gemini` | `~/.gemini/skills` | `.gemini/skills` |
+| **Windsurf** | `windsurf` | `~/.codeium/windsurf/skills` | `.windsurf/skills` |
+| **GitHub Copilot** | `copilot` | `~/.copilot/skills` | `.github/skills` |
+| **OpenCode** | `opencode` | `~/.config/opencode/skills` | `.opencode/skills` |
+| **Custom Path** | `custom` | User-specified | User-specified |
+
+---
+
+## Manual Installation
+
+Prefer to insert skills yourself? Every folder inside [`skills/`](./skills) is completely self-contained (`SKILL.md`, `logo.svg`, and `references/`).
+
+1. Clone or download this repository:
+   ```bash
+   git clone https://github.com/alter-syno/agentic-kit.git
+   ```
+2. Copy any skill folder you want from `skills/<skill-name>` into your agent's skills directory (for example `~/.claude/skills/astro-web` or `.cursor/skills/git-astra`).
+3. See [Docs/ManualInstall.md](./Docs/ManualInstall.md) for agent-specific tips and symlinking instructions.
+
+---
+
+## Repository Structure
+
+```text
+agentic-kit/
+├── icons/                  # Minimalist geometric SVG icons for README & skill identity
+├── skills/                 # Self-contained AI agent skills (SKILL.md + logo.svg + references/)
+├── Docs/                   # Architecture, agent compatibility, skill index & manual install guides
+├── .github/                # Issue & PR templates
+├── install.sh              # One-command installer / updater / uninstaller (macOS & Linux)
+├── install.ps1             # One-command installer / updater / uninstaller (Windows)
+├── AGENTS.md               # Instructions for AI agents working on this repository
+├── CONTRIBUTING.md         # Contribution guidelines
+├── CODE_OF_CONDUCT.md      # Community standards
+├── SECURITY.md             # Vulnerability reporting policy
+├── CHANGELOG.md            # Version history
+└── LICENSE                 # MIT License
+```
+
+### How It Works
+
+```mermaid
+flowchart LR
+  User["Developer (Win / macOS / Linux)"] -->|"install.ps1 / install.sh"| Mode{"Action"}
+  Mode -->|"install / update"| Fetch["Local skills/ or GitHub Archive"]
+  Mode -->|"uninstall"| Manifest["Read .agentic-kit.manifest"]
+  Fetch --> Target["Agent Skills Directory"]
+  Manifest -->|"Remove only tracked skills"| Target
+  Target --> Agents["Antigravity · Claude · Cursor · Codex · Copilot · Custom"]
+```
+
+---
+
+## Documentation
+
+- [Architecture Overview](./Docs/Architecture.md)
+- [Supported Agents & Paths](./Docs/Agents.md)
+- [Skills Reference Index](./Docs/Skills.md)
+- [Manual Installation & Symlinks](./Docs/ManualInstall.md)
+
+---
+
+## Contributing
+
+Contributions are welcome! Whether you want to improve an existing reference guide, add support for a new AI coding agent, or propose a new web-dev skill, please read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
+
+## License
+
+Free and open source under the [MIT License](./LICENSE).

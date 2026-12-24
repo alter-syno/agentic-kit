@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report an issue with an installer script or skill instructions
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - install.sh (macOS / Linux)
+        - install.ps1 (Windows)
+        - Skill instructions
+        - Documentation / Icons
+    validations:
+      required: true
+  - type: input
+    id: os-agent
+    attributes:
+      label: OS & AI Agent
+      placeholder: "e.g., Windows 11 / Antigravity, macOS / Claude Code"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true

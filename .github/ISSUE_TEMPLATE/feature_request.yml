@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new skill, agent target, or installer improvement
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the skill, agent, or improvement you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Why is it useful?
+      description: How does this help builders using AI coding agents?
+    validations:
+      required: true

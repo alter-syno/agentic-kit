@@ -1,0 +1,18 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Logs & Temp
+*.log
+*.tmp
+tmp/
+.agentic-kit.manifest
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
