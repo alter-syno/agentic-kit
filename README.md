@@ -5,8 +5,8 @@
 <h1 align="center">agentic-kit</h1>
 
 <p align="center">
-  <strong>🎄 A Christmas Gift for Agentic Developers</strong><br />
-  Production-grade web development skills for AI coding agents — free, portable, and open source.
+  <strong>🎄 A Christmas Gift for Agentic Developers, Students & Builders</strong><br />
+  Production-grade web development skills for anyone using AI coding agents — free, portable, and open source.
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
   <img src="./icons/agents/copilot.svg" alt="GitHub Copilot" width="32" height="32" />
 </p>
 
-> **Holiday Note:** Built and shared as a Christmas gift for everyone building with AI coding agents. Unwrap the skills you need, drop them into your favorite agent, and ship production-grade web apps faster — free forever under the MIT License.
+> **Holiday Note:** Built and shared as a Christmas gift for **developers, students, capstone/thesis builders, and solo makers** using AI coding agents. Unwrap the skills you need, drop them into your favorite agent, and build clean, production-grade web apps on **free-tier** tools without hitting limits or generating AI slop — free forever under the MIT License.
 
 <p align="center">
   <a href="#one-command-install">Install</a> •
@@ -34,8 +34,9 @@
 
 ## Why agentic-kit?
 
-AI coding agents are fast, but without strict architectural guardrails they often produce scaffold-level code, skip server-side validation, or guess outdated APIs. **agentic-kit** is a curated collection of modular `SKILL.md` playbooks and reference guides that turn any AI coding agent into a disciplined full-stack engineer.
+AI coding agents are fast, but without clear guardrails they often produce scaffold-level code, skip server-side validation, burn through free-tier token limits, or guess outdated APIs. **agentic-kit** is a curated collection of modular `SKILL.md` playbooks and reference guides that help **both seasoned developers and students** turn any AI coding agent into a disciplined engineering partner.
 
+- **Built for everyone** — Whether you're shipping production SaaS, building a university capstone, or learning web development with `/code-basic` and `/faber-plan` on free plans.
 - **Agent-agnostic** — Works with Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, Windsurf, GitHub Copilot, OpenCode, or any agent that reads `SKILL.md` files.
 - **Cross-platform** — One-command installer, updater, and uninstaller for **Windows**, **macOS**, and **Linux** (no Node.js or Python required).
 - **Zero lock-in** — Copy any skill folder manually into your project or home directory if you prefer.
@@ -181,7 +182,7 @@ agentic-kit/
 
 ```mermaid
 flowchart LR
-  User["Developer (Win / macOS / Linux)"] -->|"install.ps1 / install.sh"| Mode{"Action"}
+  User["Developer / Student (Win / macOS / Linux)"] -->|"install.ps1 / install.sh"| Mode{"Action"}
   Mode -->|"install / update"| Fetch["Local skills/ or GitHub Archive"]
   Mode -->|"uninstall"| Manifest["Read .agentic-kit.manifest"]
   Fetch --> Target["Agent Skills Directory"]
