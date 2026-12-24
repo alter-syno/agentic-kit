@@ -37,7 +37,7 @@ AI coding agents are fast, but without strict architectural guardrails they ofte
 
 ### Full-Stack Web Builders
 
-All five full-stack skills share a Next.js (App Router) + Bun + TypeScript strict + Tailwind CSS + shadcn/ui + Supabase Auth + MongoDB frontend and service architecture, paired with your choice of backend runtime:
+All six full-stack skills share a Next.js (App Router) + Bun + TypeScript strict + Tailwind CSS + shadcn/ui + Supabase Auth + MongoDB frontend and service architecture, paired with your choice of backend runtime:
 
 | Icon | Skill | Backend Stack | Trigger | Guide |
 | :--- | :--- | :--- | :--- | :--- |
@@ -46,11 +46,15 @@ All five full-stack skills share a Next.js (App Router) + Bun + TypeScript stric
 | <img src="./icons/machiato-web.svg" width="28" height="28" alt="machiato-web" /> | **machiato-web** | Java (Spring Boot) | `/machiato-web` | [SKILL.md](./skills/machiato-web/SKILL.md) |
 | <img src="./icons/nexus-web.svg" width="28" height="28" alt="nexus-web" /> | **nexus-web** | TypeScript (Express) | `/nexus-web` | [SKILL.md](./skills/nexus-web/SKILL.md) |
 | <img src="./icons/solace-web.svg" width="28" height="28" alt="solace-web" /> | **solace-web** | C# (ASP.NET Core) | `/solace-web` | [SKILL.md](./skills/solace-web/SKILL.md) |
+| <img src="./icons/velled-web.svg" width="28" height="28" alt="velled-web" /> | **velled-web** | PHP (Laravel) | `/velled-web` | [SKILL.md](./skills/velled-web/SKILL.md) |
 
-### Engineering, DevOps & Growth
+### Vanilla, Engineering, DevOps & Agent Workflow
 
 | Icon | Skill | Purpose | Trigger | Guide |
 | :--- | :--- | :--- | :--- | :--- |
+| <img src="./icons/code-basic.svg" width="28" height="28" alt="code-basic" /> | **code-basic** | Vanilla HTML/JS/CSS/PHP with components, structured APIs, Tailwind CDN (`cdn.tailwindcss.com`) or Bootstrap (online/offline), and SQLite/MongoDB/MySQL/Postgres | `/code-basic` | [SKILL.md](./skills/code-basic/SKILL.md) |
+| <img src="./icons/secret-injector.svg" width="28" height="28" alt="secret-injector" /> | **secret-injector** | Injects API keys/env vars from chat or `.txt` into all `.env` files via a self-deleting `.sh` / `.ps1` script | `/secret-injector` | [SKILL.md](./skills/secret-injector/SKILL.md) |
+| <img src="./icons/agent-optimizer.svg" width="28" height="28" alt="agent-optimizer" /> | **agent-optimizer** | Chops tasks into sequential phases and asks before each next phase to prevent hitting token/rate limits | `/agent-optimizer` | [SKILL.md](./skills/agent-optimizer/SKILL.md) |
 | <img src="./icons/cicd-master.svg" width="28" height="28" alt="cicd-master" /> | **cicd-master** | GitHub Actions pipelines, checks, Docker, deploy & rollback | `/cicd-master` | [SKILL.md](./skills/cicd-master/SKILL.md) |
 | <img src="./icons/git-astra.svg" width="28" height="28" alt="git-astra" /> | **git-astra** | Git branching, secret scanning, README, LICENSE & repo setup | `/git-astra` | [SKILL.md](./skills/git-astra/SKILL.md) |
 | <img src="./icons/masterize-command.svg" width="28" height="28" alt="masterize-command" /> | **masterize-command** | Enforces official, up-to-date CLI commands over hand-written boilerplate | `/masterize-command` | [SKILL.md](./skills/masterize-command/SKILL.md) |
@@ -108,7 +112,7 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/agentic-kit/main/install
 .\install.ps1 -Agent cursor -Scope project -Skills "astro-web,git-astra,seo-master"
 ```
 
-Use `--dry-run` (bash) or `-DryRun` (PowerShell) at any time to preview changes before writing or deleting files.
+Use `--dry-run` (bash) or `-DryRun` (PowerShell) at any time to preview changes before writing or deleting files. When run interactively without `--skills` / `-Skills`, the script also lets you pick specific skills by number or name for **install**, **update**, or **uninstall**.
 
 ---
 

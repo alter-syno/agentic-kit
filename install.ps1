@@ -24,7 +24,7 @@ param(
     [ValidateSet('global', 'project', '')]
     [string]$Scope = '',
 
-    [string]$Skills = 'all',
+    [string]$Skills = '',
     [string]$Path = '',
     [switch]$DryRun,
     [switch]$Yes
@@ -36,15 +36,19 @@ $RepoSlug = if ($env:AGENTIC_TOOLS_REPO) { $env:AGENTIC_TOOLS_REPO } else { 'alt
 $Branch   = if ($env:AGENTIC_TOOLS_BRANCH) { $env:AGENTIC_TOOLS_BRANCH } else { 'main' }
 $ManifestName = '.agentic-kit.manifest'
 $KnownSkills = @(
+    'agent-optimizer',
     'astro-web',
     'cicd-master',
+    'code-basic',
     'faber-web',
     'git-astra',
     'machiato-web',
     'masterize-command',
     'nexus-web',
+    'secret-injector',
     'seo-master',
-    'solace-web'
+    'solace-web',
+    'velled-web'
 )
 
 if ($Path) {
@@ -165,6 +169,20 @@ if (-not $Scope) {
     }
 }
 
+if (-not $Skills) {
+    if ($Yes) {
+        $Skills = 'all'
+    } else {
+        Write-Host ""
+        Write-Host "  Select skills to ${Action}:"
+        Write-Host "   0) All skills"
+        for ($i = 0; $i -lt $KnownSkills.Count; $i++) {
+            Write-Host ("  {0,2}) {1}" -f ($i + 1), $KnownSkills[$i])
+        }
+        $Skills = Read-Choice "  Enter numbers/names comma-separated (e.g. 1,4) or 'all' [all]" "all"
+    }
+}
+
 $TargetDirs = @()
 if ($Agent -eq 'all') {
     foreach ($a in @('antigravity', 'claude', 'cursor', 'codex', 'gemini', 'windsurf', 'copilot', 'opencode')) {
@@ -200,10 +218,28 @@ try {
         }
     }
 
-    $SelectedSkills = if ($Skills -eq 'all') {
-        $KnownSkills
+    $SelectedSkills = @()
+    if ($Skills -eq 'all' -or $Skills -eq '0') {
+        $SelectedSkills = $KnownSkills
     } else {
-        $Skills.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+        foreach ($raw in $Skills.Split(',')) {
+            $item = $raw.Trim()
+            if (-not $item) { continue }
+            $num = 0
+            if ([int]::TryParse($item, [ref]$num)) {
+                $idx = $num - 1
+                if ($idx -ge 0 -and $idx -lt $KnownSkills.Count) {
+                    $SelectedSkills += $KnownSkills[$idx]
+                } else {
+                    Write-Warning "Invalid skill number '$item', skipping."
+                }
+            } else {
+                $SelectedSkills += $item
+            }
+        }
+        if ($SelectedSkills.Count -eq 0) {
+            throw "No valid skills selected."
+        }
     }
 
     foreach ($TargetDir in $TargetDirs) {
@@ -216,10 +252,15 @@ try {
                 Write-Host "  Skipping (directory does not exist)."
                 continue
             }
-            $ToRemove = if (Test-Path $ManifestFile) {
-                Get-Content $ManifestFile | Where-Object { $_ -and -not $_.StartsWith('#') }
+            $Remaining = @()
+            if (($Skills -eq 'all' -or $Skills -eq '0') -and (Test-Path $ManifestFile)) {
+                $ToRemove = Get-Content $ManifestFile | Where-Object { $_ -and -not $_.StartsWith('#') }
             } else {
-                $SelectedSkills
+                $ToRemove = $SelectedSkills
+                if (Test-Path $ManifestFile) {
+                    $Existing = Get-Content $ManifestFile | Where-Object { $_ -and -not $_.StartsWith('#') }
+                    $Remaining = $Existing | Where-Object { $ToRemove -notcontains $_ }
+                }
             }
             $Removed = 0
             foreach ($Skill in $ToRemove) {
@@ -236,7 +277,10 @@ try {
             }
             if (Test-Path $ManifestFile) {
                 if ($DryRun) {
-                    Write-Host "  [dry-run] Would remove $ManifestFile"
+                    Write-Host "  [dry-run] Would update/remove $ManifestFile"
+                } elseif ($Remaining.Count -gt 0) {
+                    $Lines = @('# agentic-kit manifest - do not edit manually') + $Remaining
+                    Set-Content -Path $ManifestFile -Value $Lines -Encoding UTF8
                 } else {
                     Remove-Item -Path $ManifestFile -Force
                 }

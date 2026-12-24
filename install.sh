@@ -8,21 +8,25 @@ REPO_SLUG="${AGENTIC_TOOLS_REPO:-alter-syno/agentic-kit}"
 BRANCH="${AGENTIC_TOOLS_BRANCH:-main}"
 MANIFEST_NAME=".agentic-kit.manifest"
 KNOWN_SKILLS=(
+  "agent-optimizer"
   "astro-web"
   "cicd-master"
+  "code-basic"
   "faber-web"
   "git-astra"
   "machiato-web"
   "masterize-command"
   "nexus-web"
+  "secret-injector"
   "seo-master"
   "solace-web"
+  "velled-web"
 )
 
 ACTION=""
 AGENT=""
 SCOPE=""
-SKILLS_ARG="all"
+SKILLS_ARG=""
 CUSTOM_PATH=""
 DRY_RUN=false
 YES=false
@@ -249,12 +253,47 @@ if [[ "$ACTION" != "uninstall" ]]; then
   fi
 fi
 
+# Interactive skill selection when --skills is omitted
+if [[ -z "$SKILLS_ARG" ]]; then
+  if [[ "$YES" == true ]]; then
+    SKILLS_ARG="all"
+  else
+    echo ""
+    echo "  Select skills to $ACTION:"
+    echo "  0) All skills"
+    for i in "${!KNOWN_SKILLS[@]}"; do
+      printf "  %2d) %s\n" "$((i + 1))" "${KNOWN_SKILLS[$i]}"
+    done
+    sk_choice=$(prompt_read "  Enter numbers/names comma-separated (e.g. 1,4) or 'all' [all]: " "all")
+    SKILLS_ARG="$sk_choice"
+  fi
+fi
+
 # Resolve selected skills
 SELECTED_SKILLS=()
-if [[ "$SKILLS_ARG" == "all" ]]; then
+if [[ "$SKILLS_ARG" == "all" || "$SKILLS_ARG" == "0" ]]; then
   SELECTED_SKILLS=("${KNOWN_SKILLS[@]}")
 else
-  IFS=',' read -ra SELECTED_SKILLS <<< "$SKILLS_ARG"
+  IFS=',' read -ra RAW_ITEMS <<< "$SKILLS_ARG"
+  for item in "${RAW_ITEMS[@]}"; do
+    item="${item#"${item%%[![:space:]]*}"}"
+    item="${item%"${item##*[![:space:]]}"}"
+    [[ -z "$item" ]] && continue
+    if [[ "$item" =~ ^[0-9]+$ ]]; then
+      idx=$((item - 1))
+      if (( idx >= 0 && idx < ${#KNOWN_SKILLS[@]} )); then
+        SELECTED_SKILLS+=("${KNOWN_SKILLS[$idx]}")
+      else
+        echo "  Warning: Invalid skill number '$item', skipping." >&2
+      fi
+    else
+      SELECTED_SKILLS+=("$item")
+    fi
+  done
+  if [[ ${#SELECTED_SKILLS[@]} -eq 0 ]]; then
+    echo "Error: No valid skills selected." >&2
+    exit 1
+  fi
 fi
 
 run_for_target() {
@@ -269,12 +308,23 @@ run_for_target() {
       return
     fi
     local to_remove=()
-    if [[ -f "$manifest_file" ]]; then
+    local remaining=()
+    if [[ "$SKILLS_ARG" == "all" || "$SKILLS_ARG" == "0" ]] && [[ -f "$manifest_file" ]]; then
       while IFS= read -r line; do
         [[ -n "$line" && "$line" != \#* ]] && to_remove+=("$line")
       done < "$manifest_file"
     else
       to_remove=("${SELECTED_SKILLS[@]}")
+      if [[ -f "$manifest_file" ]]; then
+        while IFS= read -r line; do
+          [[ -z "$line" || "$line" == \#* ]] && continue
+          local keep=true
+          for r in "${to_remove[@]}"; do
+            [[ "$line" == "$r" ]] && keep=false && break
+          done
+          [[ "$keep" == true ]] && remaining+=("$line")
+        done < "$manifest_file"
+      fi
     fi
     local removed=0
     for skill in "${to_remove[@]}"; do
@@ -290,7 +340,14 @@ run_for_target() {
     done
     if [[ -f "$manifest_file" ]]; then
       if [[ "$DRY_RUN" == true ]]; then
-        echo "  [dry-run] Would remove $manifest_file"
+        echo "  [dry-run] Would update/remove $manifest_file"
+      elif [[ ${#remaining[@]} -gt 0 ]]; then
+        {
+          echo "# agentic-kit manifest — do not edit manually"
+          for s in "${remaining[@]}"; do
+            echo "$s"
+          done
+        } > "$manifest_file"
       else
         rm -f "$manifest_file"
       fi
