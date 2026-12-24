@@ -3,7 +3,7 @@
 ## Only the frontend can call the server
 CORS alone does not stop scripts or tools. Use this design:
 
-`Browser -> Next.js route handler -> Rust (Axum) API`
+`Browser -> Next.js route handler -> Laravel API`
 
 - The backend URL is a server-only env variable. The browser never sees it.
 - Next signs each request with HMAC-SHA256 over method, path with query, timestamp, nonce and body hash, using `INTERNAL_API_SECRET`.

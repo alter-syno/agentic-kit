@@ -15,3 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Minimalist geometric SVG brand mark (`icons/logo.svg`) and per-skill icons (`icons/*.svg` + `skills/*/logo.svg`).
 - Cross-platform one-command installer, updater, and uninstaller (`install.sh` for macOS/Linux, `install.ps1` for Windows) supporting Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, Windsurf, GitHub Copilot, OpenCode, and custom paths.
 - Open-source documentation (`README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `AGENTS.md`, `LICENSE`, `Docs/`).
+
+### Changed
+- Streamlined `code-basic`, `create-web`, and `faber-graphics` skills and their reference docs for tighter, clearer instructions and workflows.
+- Replaced `secret-injector/references/Templates.md` with standalone self-deleting scripts (`scripts/InjectSecrets.ps1` and `scripts/InjectSecrets.sh`) and updated `SKILL.md` to use them.
+- Updated `velled-web` (`SKILL.md`, `references/Backend.md`, and `references/Security.md`).

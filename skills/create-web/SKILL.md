@@ -1,49 +1,52 @@
 ---
 name: create-web
-description: Flexible production-grade full-stack web builder where the user freely chooses their frontend and server stack while enforcing the same strict architecture, security, auth, and UI/QA standards. Generates an implementation.plan.md for user review and revision before coding. Use when the user types /create-web or wants to build a web app with a custom stack.
+description: Production-grade full-stack builder where the user chooses the frontend, backend, database and services. Writes implementation.plan.md and waits for approval before coding. Use when the user types /create-web or wants a web app with a custom stack.
 ---
 
 <img src="./logo.svg" alt="create-web logo" width="36" height="36" />
 
 # CreateWeb
 
-This is a PRODUCTION build with **your choice of stack**. Never produce generic scaffolds, placeholder logic, `TODO` stubs, fake data presented as real, or template-looking UI.
+## Hard rules
+1. The user's chosen stack wins. Never swap in your own favorite.
+2. NO code or scaffolding before the plan is approved.
+3. No placeholder logic, `TODO` stubs, fake data as real, or template-looking UI.
+4. Never claim something is unhackable.
 
-## 1. Ask First: Choose Your Stack
-Before generating a plan or writing code, ask the user (if not already specified) to confirm their stack choices in one concise message:
-1. **Frontend**: e.g., Next.js, React (Vite), SvelteKit, Astro, Vue/Nuxt, SolidStart, or Remix + styling (Tailwind CSS, CSS Modules, etc.).
-2. **Backend / Server**: e.g., Node.js (Express / Fastify / Hono), Python (Django / FastAPI), Rust (Axum), Go (Gin / Echo), Java (Spring Boot), C# (ASP.NET Core), PHP (Laravel), or Serverless/Edge functions.
-3. **Database & Cache**: e.g., PostgreSQL, MongoDB, MySQL, SQLite, Redis / Upstash.
-4. **Auth & Services**: e.g., Supabase Auth, Better Auth, Clerk, JWT + OAuth, email provider, file/image storage, and hosting target.
+## Step 1: Ask (only what is missing), then wait
+1. Frontend and styling
+2. Backend language and framework
+3. Database and cache
+4. Sign in, email, file storage and hosting
+5. Free only, or a budget? Personal or commercial?
 
-## 2. Generate `implementation.plan.md` & Wait for Revisions
-After the user answers (or confirms the stack):
-1. Write a clear, stack-specific `implementation.plan.md` covering architecture, folder structure, data models, API endpoints, auth/security controls, UI screens, and verification steps.
-2. **Explicitly tell the user** that they can edit `implementation.plan.md` directly or reply with any changes, and **wait for their response/approval** before implementing.
+Warn about combinations that do not work well, and suggest a fix.
 
-## 3. Read References Before Writing Code
-Apply the same production standards as the preset `*-web` skills, adapted to the user's chosen stack:
+## Step 2: Plan, then STOP
+Write `implementation.plan.md`: goal, stack with verified versions and free limits, folder structure, data model, endpoints, security, screens, phases with verify commands, open questions. Invite edits. Wait for clear approval.
 
-| File | Read when |
+## Step 3: Build one phase at a time
+Use official scaffold commands. Read:
+
+| File | When |
 |---|---|
-| `references/Rules.md` | Every task |
-| `references/StackDiscovery.md` | Adapting structure and layering to the user's chosen stack |
-| `references/Structure.md` | Creating or moving files |
-| `references/Auth.md` | Sign up, sign in, OAuth, profile, password, session |
-| `references/Security.md` | Any endpoint, input, data, upload, email or secret |
-| `references/Cookies.md` | Cookies, session, preferences, consent banner |
-| `references/UiAndQa.md` | Any screen or component |
-| `references/DataAndDeploy.md` | Database, migrations, cache, jobs, Docker, deploy, tests |
+| `references/Rules.md` | Always |
+| `references/StackDiscovery.md` | Mapping rules to the chosen stack |
+| `references/Structure.md` | Creating files |
+| `references/Auth.md` | Accounts and sessions |
+| `references/Security.md` | Endpoints, input, data, uploads, secrets |
+| `references/Cookies.md` | Cookies and consent |
+| `references/UiAndQa.md` | Screens |
+| `references/DataAndDeploy.md` | Database, jobs, tests, deploy |
 
-## 4. Definition of Done
-- [ ] Both ends validate the input
-- [ ] Ownership is checked on the server
-- [ ] Rate limit applied
-- [ ] No secret or URL hardcoded; `.env.example` updated
-- [ ] Skeleton matches the real layout
-- [ ] Destructive or changing actions ask Yes / No
-- [ ] User-facing messages are plain language
-- [ ] Works at 360px, 768px and 1440px
+## Definition of done
+- [ ] Input validated on client and server
+- [ ] Ownership checked on the server
+- [ ] Rate limits applied
+- [ ] No hardcoded secrets or URLs; `.env.example` updated
+- [ ] Loading, empty and error states
+- [ ] Yes / No confirmation on destructive or changing actions
+- [ ] Plain-language messages
+- [ ] Works at 360 / 768 / 1440px
 - [ ] Format, lint, types, tests and build pass
-
-Never claim something is unhackable. Report real remaining risks.
+- [ ] Report says what was not verified

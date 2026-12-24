@@ -16,7 +16,7 @@ Read the files in `references/` that apply to the task. Always read `Rules.md`.
 |---|---|
 | `references/Rules.md` | Every task |
 | `references/Structure.md` | Creating or moving files |
-| `references/Backend.md` | Server work (Laravel (PHP)) |
+| `references/Backend.md` | Server work (Laravel) |
 | `references/Auth.md` | Sign up, sign in, OAuth, profile, password, session |
 | `references/Security.md` | Any endpoint, input, data, upload, email or secret |
 | `references/Cookies.md` | Cookies, session, preferences, consent banner |
@@ -27,6 +27,12 @@ Read the files in `references/` that apply to the task. Always read `Rules.md`.
 - Frontend: Next.js (App Router), Bun, TypeScript strict, Tailwind CSS, shadcn/ui, Motion (Framer Motion), Prisma, Supabase Auth, Prettier, Vitest, Playwright, Vercel
 - Backend: Laravel (PHP), MongoDB, Docker, Render
 - Services: Google Cloud Console (OAuth), Cloudinary (all images), Brevo (all email), Upstash Redis (rate limits and shared cache, free tier)
+
+## Priority when rules disagree
+1. Security rules
+2. The user's current request
+3. `references/Backend.md` for anything specific to Laravel
+4. The other references
 
 ## Workflow
 1. Restate the request in one or two lines and list the files you will touch.
