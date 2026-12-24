@@ -26,6 +26,7 @@ Each full-stack skill includes focused reference files in `references/`:
 
 - **code-basic** (`skills/code-basic/`) — Modular Vanilla JS, HTML5, CSS / Tailwind CDN (`cdn.tailwindcss.com`) / Bootstrap (online or offline), and Vanilla PHP with structured components, structured APIs, and SQLite / MongoDB / MySQL / PostgreSQL support.
 - **faber-plan** (`skills/faber-plan/`) — Builds a Pyramid Prompt Plan and `implementation_plan.md` before coding, using web search + user Q&A (no guessing) and optimizing for free-tier plans.
+- **faber-graphics** (`skills/faber-graphics/`) — Plans and creates specific, non-generic SVGs, icons, illustrations, and visual assets via `graphics_plan.md` with strict anti-AI-slop design rules.
 - **anti-slop** (`skills/anti-slop/`) — Scans code, functions, and UI/design for AI-generated slop, reports findings first, and asks the user before fixing.
 - **secret-injector** (`skills/secret-injector/`) — Accepts API keys and env variables from chat or a `.txt` file, generates a temporary `.sh` or `.ps1` script to upsert them into all `.env` files, and deletes the injector script afterward.
 - **agent-optimizer** (`skills/agent-optimizer/`) — Chops large tasks into sequential phases and asks the user before starting each next phase to prevent hitting token/rate limits.

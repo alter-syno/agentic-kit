@@ -42,6 +42,7 @@ $KnownSkills = @(
     'cicd-master',
     'code-basic',
     'create-web',
+    'faber-graphics',
     'faber-plan',
     'faber-web',
     'git-astra',
