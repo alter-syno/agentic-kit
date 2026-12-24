@@ -37,9 +37,12 @@ $Branch   = if ($env:AGENTIC_TOOLS_BRANCH) { $env:AGENTIC_TOOLS_BRANCH } else { 
 $ManifestName = '.agentic-kit.manifest'
 $KnownSkills = @(
     'agent-optimizer',
+    'anti-slop',
     'astro-web',
     'cicd-master',
     'code-basic',
+    'create-web',
+    'faber-plan',
     'faber-web',
     'git-astra',
     'machiato-web',

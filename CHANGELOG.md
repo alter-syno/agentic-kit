@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Added 3 new skills: `create-web` (custom-stack full-stack builder with `implementation.plan.md`), `anti-slop` (AI slop scanner for code, functions, and UI that asks before fixing), and `faber-plan` (Pyramid Prompt Plan + `implementation_plan.md` optimized for free-tier plans with web-verified docs).
 - Added 4 new skills: `velled-web` (Laravel PHP + MongoDB), `code-basic` (Vanilla HTML/JS/CSS/PHP + Tailwind CDN/Bootstrap + SQLite/MongoDB/MySQL/Postgres), `secret-injector` (self-deleting `.sh`/`.ps1` env injector), and `agent-optimizer` (phase-by-phase execution & limit optimization).
 - Interactive skill selection in `install.sh` and `install.ps1` for install, update, and uninstall.
 - Initial open-source release of 9 web-development AI agent skills (`astro-web`, `faber-web`, `machiato-web`, `nexus-web`, `solace-web`, `cicd-master`, `git-astra`, `masterize-command`, `seo-master`).
